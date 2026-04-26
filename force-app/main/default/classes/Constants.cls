@@ -15,7 +15,7 @@ public with sharing class Constants {
     public static final String BOOKING_UNCONFIRMED = 'Unconfirmed';
     public static final String BOOKING_PAYMENT_PENDING = 'Pending';
     public static final String BOOKING_CONFIRM_STATUS = 'Confirmed';
+    public static final String BOOKING_CLOSED_STATUS = 'Closed';
     public static final String BOOKING_CANCELLED_STATUS = 'Cancelled';
     public static final String BOOKING_COMPLETED_STATUS = 'Completed';
-
 }
