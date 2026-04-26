@@ -58,6 +58,12 @@ public with sharing class PaymentTransactionTriggerHandlerTest {
         expectedPaymentStatus = Constants.BOOKING_PAID;
         Assert.areEqual(expectedPaymentStatus, updatedBookingAfterFullPayment.payment_status__c, 'Payment status is not updated correctly after full payment');
         
+        List<Payment_Transaction__c> securityPaymentTransaction = [SELECT Id, Booking__c, Amount__c, Status__c, Type__c FROM Payment_Transaction__c WHERE Booking__c = :bookingRec.Id AND Type__c = :Constants.TYPE_SECURITY_DEPOSIT];
+        delete securityPaymentTransaction;
 
+        Booking__c updatedBookingAfterSecurityDepositRefund = [SELECT Id, status_c, payment_status__c FROM Booking__c WHERE Id = :bookingRec.Id];
+        expectedStatusAfterDeletion  = Constants.BOOKING_PARTIAL_PAID;
+        Assert.areEqual(expectedStatusAfterDeletion, updatedBookingAfterSecurityDepositRefund.payment_status__c, 'Payment status is not updated correctly after security deposit refund is deleted');
+    
     }
 }
