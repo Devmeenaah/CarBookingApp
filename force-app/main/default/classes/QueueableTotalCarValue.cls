@@ -20,12 +20,11 @@ public with sharing class QueueableTotalCarValue implements Queueable{
         }
 
         //update cars in try / catch 
-
-        try{ 
+        try { 
             if(!carsToUpdate.isEmpty()) {
                 update carsToUpdate;
             }
-        }catch (Exception ex) {
+        } catch (Exception ex) {
             System.debug('Error updating total booking value for cars: ' + ex.getMessage());
             Log logger = Log.get(); 
             logger.publish('Error updating total booking value for cars: ' + ex.getMessage());

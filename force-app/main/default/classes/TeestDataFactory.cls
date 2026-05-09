@@ -58,4 +58,25 @@ public with sharing class TeestDataFactory {
     }
 
 
+    public static List<Booking__c> createReviews(Integer numberOfRecords, List<Contact> contacts, List<Booking__c> booking, Integer rating) {
+        List<Review__c> reviews = new List<Review__c>();
+
+        for(int i=0; i <numberOfRecords; i++){
+            Contact contact = contacts[Math.mod(i, contacts.size())];
+            Booking__c aBooking = booking[Math.mod(i, booking.size())];
+            Review__c review = new Review__c();
+            review.Name = 'TestReview' + i;
+            review.Contact__c = contact.Id;
+            review.Booking__c = aBooking.Id; 
+            review.Rating__c = rating; 
+            reviews.add(review);
+        }
+
+        insert reviews;
+
+        
+        return reviews;
+    }
+
+
 }

@@ -5,10 +5,9 @@ public with sharing class BookingTriggerHandlerService {
         Set<Id> carsToUpdate = new Set<Id>();
 
         for(Booking__c booking : bookings) {
-            if(booking.Status__c == Constants.BOOKING_CLOSED_STATUS && oldBookingMap.get(booking.Id) != null && oldBookingMap.get(booking.Id).Status__c != BOOKING_CLOSED_STATUS)  {
+            if(booking.Status__c == Constants.BOOKING_CLOSED_STATUS && oldBookingMap.get(booking.Id) != null && oldBookingMap.get(booking.Id).Status__c != Constants.BOOKING_CLOSED_STATUS)  {
                 //Calculate the total booking revenue for the car
                 Decimal totalBookingRevenue = calculateTotalBookingRevenue(booking);
-                
                 carsToUpdate.add(booking.Car__c.Id);
             }
         }
