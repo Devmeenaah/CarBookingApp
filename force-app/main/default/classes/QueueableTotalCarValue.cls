@@ -31,8 +31,71 @@ public with sharing class QueueableTotalCarValue implements Queueable{
             logger.publish('Error updating total booking value for cars: ' + ex.getMessage());
         }
 
-    }
-
-
-    
+    } 
 }
+
+public static Integer stampStageInNextStep() {
+	// Write your code here to stamp the stage onto every open opportunity
+	List<Opportunity> openOpportunity = [SELECT StageName FROM   Opportunity WHERE  IsClosed = false ];
+
+	if(openOpportunity == null || openOpportunity.size() <= 0)	{ 
+		return 0;
+	}					
+
+  List<Opportunity> updatedOpps = new List<Opportunity>();
+  results = Database.update(openOpportunity, false); 
+	for(Database.SaveResult sr : results){ 
+		System.debug('update successfull - ' +  sr.isSuccess());
+ 
+		if(sr.isSuccess()) {  updateCount++; }
+ 	} 
+
+	return updateCount;
+}
+
+//fix below code with this statement 
+public static List<Integer> rankElements(List<Integer> nums) {
+	if (nums == null || nums.isEmpty()) {
+		return new List<Integer>();
+	}
+
+	List<Integer> distinctNums = new List<Integer>(new Set<Integer>(nums));
+	distinctNums.sort();
+
+	Map<Integer, Integer> rankByValue = new Map<Integer, Integer>();
+	for (Integer i = 0; i < distinctNums.size(); i++) {
+		rankByValue.put(distinctNums[i], distinctNums.size() - i);
+	}
+
+	List<Integer> ranks = new List<Integer>();
+	for (Integer num : nums) {
+		ranks.add(rankByValue.get(num));
+	}
+	return ranks;
+}
+
+//fix below code 
+public static Integer roundOpenOpportunityAmounts() {
+	// Write your code here to round every open Opportunity Amount up to the next 10,000
+	System.debug('Rounding open opportunity amounts');
+
+	List<Opportunity> opps = [SELECT Id, Amount FROM Opportunity WHERE IsClosed = false AND Amount != null AND Amount > 0];
+  
+	List<Opportunity> oppsToUpdate = new List<Opportunity>(); 
+
+	for(Opportunity anOpp : opps){ 
+		Long roundUpAmmount = ( (anOpp / 10000).round(System.RoundingMode.CEILING) ) * 10000; 
+		anOpp.Amount = roundUpAmmount;
+	}
+
+	List<SaveResult> results = Database.update(opps, false); 
+	Integer updateCount = 0; 
+
+	for(Database.SaveResult sr : results){ 
+			if(sr.isSuccess()){ 
+				 updateCount++; 
+			}
+ 	}
+
+	return updateCount > 0 ? updateCount : 0; 
+  } 

@@ -6,4 +6,5 @@ public with sharing class PaymentTransactionTriggerHandler extends TriggerHandle
     override public void afterDelete(){ 
         PaymentTransactionTriggerHandlerService.handlePaymentTransactions(Trigger.old); 
     }
+
 }

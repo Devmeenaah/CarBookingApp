@@ -31,7 +31,73 @@ public with sharing class BookingTriggerHandlerService {
         return totalRevenue;
     }
 
+    //generate a alphabet loop up map with the alphabet as key and the corresponding number as value
+    public static Map<String, Integer> generateAlphabetLookupMap() {
+        Map<String, Integer> alphabetLookupMap = new Map<String, Integer>();
+        for(Integer i = 0; i < 26; i++) {
+            String alphabet = String.fromCharArray(new List<Integer>{65 + i});
+            alphabetLookupMap.put(alphabet, i + 1); 
+        }
+        return alphabetLookupMap;
+    }
+
+public static String expandRanges(String spec) {
+    if (String.isBlank(spec)) {
+        return '';
+    }
+
+    List<String> alphabets = new List<String>();
+    for (Integer i = 0; i < 26; i++) {
+        alphabets.add(String.fromCharArray(new List<Integer>{97 + i}));
+    }
+
+    String normalizedSpec = spec.toLowerCase();
+    String expanded = '';
+
+    // Each range is encoded as start-end; ranges may be concatenated (a-cx-z).
+    for (Integer i = 0; i < normalizedSpec.length(); i += 3) {
+        if (i + 2 >= normalizedSpec.length()
+            || normalizedSpec.substring(i + 1, i + 2) != '-') {
+            throw new StringException('Ranges must use start-end pairs, e.g. a-e or a-cx-z.');
+        }
+
+        Integer startIndex = alphabets.indexOf(normalizedSpec.substring(i, i + 1));
+        Integer endIndex = alphabets.indexOf(normalizedSpec.substring(i + 2, i + 3));
+        if (startIndex == -1 || endIndex == -1) {
+            throw new StringException('Range endpoints must be letters A-Z.');
+        }
+
+        if (startIndex < endIndex) {
+            for (Integer j = startIndex + 1; j < endIndex; j++) {
+                expanded += alphabets[j];
+            }
+        } else if (startIndex > endIndex) {
+            for (Integer j = startIndex - 1; j > endIndex; j--) {
+                expanded += alphabets[j];
+            }
+        }
+    }
+
+    return expanded;
+} 
 
 
+//fix issue with this method 
+public static Decimal openAmountSpread() {
+	// Write your code here to return the gap between the largest and smallest open Amount
+	List<AggregateResult> ar = [SELECT MAX(Amount) maxAmount, MIN(Amount) minAmount 
+															WHERE Amount != null AND IsClosed = false];
 
-}
+ 	if( ar != null && ar.size() > 0){ 
+		Decimal maxAmount =  (Decimal)ar[0].get('maxAmount'); 
+		Decimal minAmount =  (Decimal)ar[0].get('minAmount'); 
+
+		return (maxAmount - minAmount);
+	}
+
+	return Decimal.valueOf(0);
+} 
+ 
+  
+
+
