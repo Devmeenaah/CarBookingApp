@@ -1,17 +1,20 @@
-public static Integer prefixOpenOpportunityNames() {
-	List<Opportunity> openOpps = [SELECT Name, Id FROM Opportunity WHERE IsClosed = false]; 
-    Integer updatedCount = 0; 
+public static String squeezeRepeats(String text) {
+	//handle empty string
+	if(String.isBlank(text)) { return ''; }  
+	
+	//concatenate characters, start with an empty string
+	String result = ''; 
 
-	for(Opportunity opp : openOpps){ 
-		if(!opp.Name.startsWith('FY26 - ')) { 
-			opp.Name = 'FY26 - '+opp.Name;
-			updatedCount++;
+	//append first char and ignore first character when p
+	result+=text.substring(0,1);
+
+	for (Integer i = 0; i < text.length(); i++) {
+		if(i != 0){ 
+			if(text.charAt(i) != text.charAt(i - 1)){ 
+				result+=text.substring(i,i+1); 
+			}
 		}
- 	}
-
-	if(updatedCount > 0) { 
-		update openOpps; 
 	}
- 
-	return updatedCount;
+
+	return result;
 }
