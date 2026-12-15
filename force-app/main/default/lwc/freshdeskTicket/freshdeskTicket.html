@@ -1,0 +1,54 @@
+<template>
+        <lightning-card  variant="Narrow"  title="Fresh Desk Ticket" icon-name="standard:case">
+        <div class="slds-p-horizontal_small">
+            <lightning-input type="text" variant="standard" name="ContactName" label="Name" required onchange={handleInputChange}></lightning-input>
+            <lightning-input type="email" variant="standard" name="ContactEmail" label="Email" required onchange={handleInputChange}></lightning-input>
+
+            <lightning-input type="text" variant="standard" name="Subject" label="Subject" required onchange={handleInputChange}></lightning-input>
+            <lightning-textarea name="Description" label="Description" required onchange={handleInputChange}></lightning-textarea>
+
+            <lightning-combobox
+                name="Type"
+                required
+                label="Type"
+                value={value}
+                placeholder="Select Type"
+                options={typeOptions}
+                onchange={handleInputChange}>
+                </lightning-combobox>
+
+            <lightning-combobox
+                name="Status"
+                required
+                label="Status"
+                value={value}
+                placeholder="Select Status"
+                options={statusOptions}
+                onchange={handleInputChange}>
+                </lightning-combobox>
+
+            <lightning-combobox
+                name="Priority"
+                required
+                label="Priority"
+                value={value}
+                placeholder="Select Priority"
+                options={priorityOptions}
+                onchange={handleInputChange}>
+                </lightning-combobox>
+
+            <lightning-combobox
+                name="Source"
+                required
+                label="Source"
+                value={value}
+                placeholder="Select Source"
+                options={sourceOptions}
+                onchange={handleInputChange}>
+                </lightning-combobox>
+        </div>
+        <div class="slds-p-horizontal_small">
+            <lightning-button variant="base" label="Create Case" title="Create Case" onclick={handleClick}></lightning-button>
+        </div>
+    </lightning-card>
+</template>
