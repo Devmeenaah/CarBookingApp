@@ -1,0 +1,17 @@
+<template>
+    <div class="seats">
+        <template for:each={seatButtons} for:item="seat">
+            <button
+                class={seat.cssClass}
+                key={seat.label}
+                data-seat={seat.label}
+                disabled={seat.taken}
+                onclick={handleSeat}
+            >
+                {seat.label}
+            </button>
+        </template>
+    </div>
+    <button class="reset" onclick={handleReset}>Clear selection</button>
+    <p class="summary">{summaryLabel}</p>
+</template>

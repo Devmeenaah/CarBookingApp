@@ -1,0 +1,35 @@
+ .seats {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 0.6rem;
+}
+
+.seat {
+    padding: 0.4rem 0.7rem;
+    border: 1px solid #c7c7c7;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.seat.selected {
+    border-color: #1a73e8;
+    background: #1a73e8;
+    color: #ffffff;
+}
+
+.seat.taken {
+    background: #e4e4e4;
+    color: #8a8a8a;
+    cursor: not-allowed;
+}
+
+.reset {
+    padding: 0.25rem 0.75rem;
+    cursor: pointer;
+}
+
+.summary {
+    margin: 0.8rem 0 0;
+    opacity: 0.8;
+}

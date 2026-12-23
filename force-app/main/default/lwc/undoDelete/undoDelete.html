@@ -1,0 +1,12 @@
+<template>
+    <ul class="notes">
+        <template for:each={visibleNotes} for:item="note">
+            <li class="note" key={note.id} data-id={note.id}>
+                <span class="title">{note.title}</span>
+                <button class="delete" data-id={note.id} onclick={handleDelete}>Delete</button>
+            </li>
+        </template>
+    </ul>
+    <button class="undo" disabled={undoDisabled} onclick={handleUndo}>Undo</button>
+    <p class="status">{statusLabel}</p>
+</template>

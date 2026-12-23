@@ -27,7 +27,7 @@ public static Map<String, List<String>> invertByValue(Map<String, String> source
 				 List<String> valueList = result.get(aValue); 
 				 valueList.add(aKey);
 				 valueList.sort(); 
-				 result.put(aKey,valueList);
+				 result.put(aValue,valueList);
 				}
 			}
 		}
@@ -35,3 +35,43 @@ public static Map<String, List<String>> invertByValue(Map<String, String> source
 
 	return result;
 }
+
+
+//make code better, optimize for performance and readability  
+public static List<String> flattenNestedMap(Map<String, Map<String, Integer>> nested) {
+	// Write your code here to flatten the nested map
+	if(nested == null || nested.isEmpty()) {
+		return new List<String>();
+	}
+
+	List<String> result = new List<String>();
+	for(String outerKey : nested.keySet()) {
+		if(String.isBlank(outerKey)) {
+			continue;
+		}
+
+		Map<String, Integer> innerMap = nested.get(outerKey);
+		if(innerMap == null || innerMap.isEmpty()) {
+			continue;
+		}
+
+		List<String> innerKeys = new List<String>(innerMap.keySet());
+		innerKeys.sort();
+
+		List<String> flattenedEntries = new List<String>();
+		for(String innerKey : innerKeys) {
+			if(!String.isBlank(innerKey)) {
+				Integer innerValue = innerMap.get(innerKey);
+				flattenedEntries.add(outerKey + '.' + innerKey + '=' + String.valueOf(innerValue));
+			}
+		}
+
+		if(!flattenedEntries.isEmpty()) {
+			result.add(String.join(flattenedEntries, ', '));
+		}
+	}
+	result.sort();
+
+	return result;
+} 
+	 
