@@ -1,0 +1,18 @@
+<template>
+    <label class="weight-label">
+        Weight (kg)
+        <input class="weight" type="number" oninput={handleWeight} />
+    </label>
+    <label class="speed-label">
+        Speed
+        <select class="speed" onchange={handleSpeed}>
+            <option value="standard">Standard</option>
+            <option value="express">Express</option>
+            <option value="overnight">Overnight</option>
+        </select>
+    </label>
+    <p class="cost">{costLabel}</p>
+    <template lwc:if={isHeavy}>
+        <p class="note">Heavy parcel surcharge applied</p>
+    </template>
+</template>

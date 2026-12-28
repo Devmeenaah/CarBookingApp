@@ -1,0 +1,22 @@
+.weight-label,
+.speed-label {
+    display: block;
+    margin-bottom: 0.6rem;
+}
+
+.weight,
+.speed {
+    display: block;
+    margin-top: 0.2rem;
+    padding: 0.25rem 0.4rem;
+}
+
+.cost {
+    margin: 0.8rem 0 0.4rem;
+    font-weight: 600;
+}
+
+.note {
+    margin: 0;
+    color: #a15c00;
+}
