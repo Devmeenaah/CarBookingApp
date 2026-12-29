@@ -1,0 +1,40 @@
+.lights {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+}
+
+.lamp {
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    border: 1px solid #c7c7c7;
+    background: #ececec;
+}
+
+.lamp[data-color='red'].on {
+    background: #d93025;
+    border-color: #d93025;
+}
+
+.lamp[data-color='amber'].on {
+    background: #f4b400;
+    border-color: #f4b400;
+}
+
+.lamp[data-color='green'].on {
+    background: #1e8e3e;
+    border-color: #1e8e3e;
+}
+
+.label {
+    margin: 0 0 0.6rem;
+    font-weight: 600;
+}
+
+.next,
+.reset {
+    padding: 0.25rem 0.75rem;
+    margin-right: 0.4rem;
+    cursor: pointer;
+}

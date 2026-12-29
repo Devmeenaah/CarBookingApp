@@ -1,0 +1,10 @@
+<template>
+    <div class="lights">
+        <template for:each={lamps} for:item="lamp">
+            <div class={lamp.cssClass} key={lamp.color} data-color={lamp.color}></div>
+        </template>
+    </div>
+    <p class="label">{phaseLabel}</p>
+    <button class="next" onclick={handleNext}>Next</button>
+    <button class="reset" onclick={handleReset}>Reset</button>
+</template>
